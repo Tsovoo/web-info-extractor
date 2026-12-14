@@ -1,4 +1,3 @@
-
 from dataclasses import dataclass
 
 import requests
@@ -29,9 +28,7 @@ class WebInfoExtractor:
             response = requests.get(url, timeout=self.timeout)
             response.raise_for_status()
         except requests.RequestException as exc:
-            raise WebFetchError(
-                f"Could not fetch {url}: {exc}"
-            ) from exc
+            raise WebFetchError(f"Could not fetch {url}: {exc}") from exc
 
         title, links = parse_html(
             response.text,

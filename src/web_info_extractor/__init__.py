@@ -1,4 +1,3 @@
-
 from .extractor import WebFetchError, WebInfoExtractor
 
 

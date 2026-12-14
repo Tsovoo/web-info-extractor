@@ -1,4 +1,3 @@
-
 from web_info_extractor import main
 from web_info_extractor.extractor import (
     ExtractionResult,

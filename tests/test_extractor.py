@@ -1,4 +1,3 @@
-
 import requests
 import pytest
 from unittest.mock import Mock, patch
@@ -28,9 +27,7 @@ def test_successful_extraction():
         "web_info_extractor.extractor.requests.get",
         return_value=response,
     ) as mock_get:
-        result = WebInfoExtractor(timeout=5).extract(
-            "https://example.com/"
-        )
+        result = WebInfoExtractor(timeout=5).extract("https://example.com/")
 
     assert result.title == "Test Website"
     assert result.links == [
@@ -55,13 +52,9 @@ def test_empty_response_url_uses_input_url():
         "web_info_extractor.extractor.requests.get",
         return_value=response,
     ):
-        result = WebInfoExtractor().extract(
-            "https://example.com/base/"
-        )
+        result = WebInfoExtractor().extract("https://example.com/base/")
 
-    assert result.links == [
-        "https://example.com/base/docs"
-    ]
+    assert result.links == ["https://example.com/base/docs"]
 
 
 def test_connection_error():
@@ -75,9 +68,7 @@ def test_connection_error():
 
 def test_http_error():
     response = Mock()
-    response.raise_for_status.side_effect = requests.HTTPError(
-        "404 Not Found"
-    )
+    response.raise_for_status.side_effect = requests.HTTPError("404 Not Found")
 
     with patch(
         "web_info_extractor.extractor.requests.get",

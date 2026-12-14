@@ -52,3 +52,94 @@ The application accepts a webpage URL and extracts:
 - Report errors and explain corrections.
 - Automated tests must not depend on real websites.
 - Do not add GUI or web server functionality.
+
+## 6. Project Structure
+
+The project uses a src layout:
+
+```text
+web-info-extractor/
+├── AGENTS.md
+├── pyproject.toml
+├── uv.lock
+├── .pre-commit-config.yaml
+├── src/
+│   └── web_info_extractor/
+│       ├── __init__.py
+│       ├── parser.py
+│       └── extractor.py
+└── tests/
+    ├── test_cli.py
+    ├── test_extractor.py
+    └── test_parser.py
+```
+
+## 7. Testing Requirements
+
+- Use pytest for automated testing.
+- Tests must not depend on real website availability.
+- Use Mock, Fake, or Stub for HTTP requests.
+- Test normal behavior, missing titles, invalid links,
+  duplicate links, and HTTP errors.
+- Do not use pragma: no cover or artificial coverage exclusions.
+- Maintain 100% statement coverage.
+- Maintain at least 50% branch coverage.
+
+Run tests:
+
+```bash
+uv run pytest -v
+```
+
+Run coverage:
+
+```bash
+uv run pytest --cov=web_info_extractor --cov-branch --cov-report=term-missing
+```
+
+## 8. Code Quality
+
+Use Ruff for linting and formatting.
+
+Run lint:
+
+```bash
+uv run ruff check .
+```
+
+Run format check:
+
+```bash
+uv run ruff format --check .
+```
+
+## 9. Pre-commit Requirements
+
+Use pre-commit to automatically check code before Git commits.
+
+Install Git hooks:
+
+```bash
+uv run pre-commit install
+```
+
+Run all hooks:
+
+```bash
+uv run pre-commit run --all-files
+```
+
+Both Ruff lint and Ruff format hooks must pass.
+
+## 10. Development Workflow
+
+- Use uv to manage dependencies and the Python environment.
+- Keep uv.lock synchronized with pyproject.toml.
+- Keep runtime dependencies separate from development dependencies.
+- Write meaningful tests for every new feature.
+- Run pytest, Ruff, and pre-commit before committing.
+- Use meaningful Git commit messages.
+- Do not commit virtual environments, coverage files,
+  passwords, API keys, or other sensitive information.
+- Keep business logic simple and maintainable.
+- Keep core business code within 150 lines where practical.
